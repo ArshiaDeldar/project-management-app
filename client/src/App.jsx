@@ -2,6 +2,8 @@ import { Routes, Route, Navigate } from "react-router";
 
 import { ProtectedRoute, GuestRoute } from "./components/RouteGuards.jsx";
 
+import DashboardLayout from "./components/DashboardLayout.jsx";
+
 import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
 import DashboardPage from "./pages/DashboardPage.jsx";
@@ -30,13 +32,14 @@ function App() {
       />
 
       <Route
-        path="/dashboard"
         element={
           <ProtectedRoute>
-            <DashboardPage />
+            <DashboardLayout />
           </ProtectedRoute>
         }
-      />
+      >
+        <Route path="/dashboard" element={<DashboardPage />} />
+      </Route>
 
       <Route path="/" element={<Navigate to="/dashboard" replace />} />
 
