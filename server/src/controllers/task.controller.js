@@ -4,6 +4,7 @@ import {
   taskParamsSchema,
   createTaskSchema,
   updateTaskSchema,
+  taskQuerySchema,
 } from "../validators/task.schemas.js";
 
 // Find a user's membership in a project
@@ -131,6 +132,7 @@ export const createTask = async (req, res) => {
 // Retrieving project tasks
 
 export const getProjectTasks = async (req, res) => {
+  // 1. Validate route parameters
   const paramsResult = projectTaskParamsSchema.safeParse(req.params);
 
   if (!paramsResult.success) {
@@ -139,10 +141,34 @@ export const getProjectTasks = async (req, res) => {
     });
   }
 
+  // 2. Validate query parameters
+  const queryResult = taskQuerySchema.safeParse(req.query);
+
+  if (!queryResult.success) {
+    return res.status(400).json({
+      message: "Invalid query parameters",
+      errors: queryResult.error.issues.map((issue) => ({
+        field: issue.path.join("."),
+        message: issue.message,
+      })),
+    });
+  }
+
   const { projectId } = paramsResult.data;
 
+  const {
+    status,
+    priority,
+    assignedToId,
+    search,
+    sortBy,
+    sortOrder,
+    page,
+    limit,
+  } = queryResult.data;
+
   try {
-    // 1. Verify project membership
+    // 3. Verify project membership
     const membership = await findProjectMembership(
       projectId,
       req.session.userId,
@@ -154,18 +180,69 @@ export const getProjectTasks = async (req, res) => {
       });
     }
 
-    // 2. Retrieve tasks
-    const tasks = await prisma.task.findMany({
-      where: {
-        projectId,
+    // 4. Build the filtering conditions
+    const where = {
+      projectId,
+    };
+
+    if (status) {
+      where.status = status;
+    }
+
+    if (priority) {
+      where.priority = priority;
+    }
+
+    if (assignedToId !== undefined) {
+      where.assignedToId = assignedToId;
+    }
+
+    if (search) {
+      where.title = {
+        contains: search,
+        mode: "insensitive",
+      };
+    }
+
+    // 5. Determine sorting
+    const orderBy =
+      sortBy === "dueDate"
+        ? [{ dueDate: sortOrder }, { id: "desc" }]
+        : [{ createdAt: sortOrder }, { id: "desc" }];
+
+    // 6. Calculate pagination
+    const skip = (page - 1) * limit;
+
+    // 7. Retrieve tasks and count matching records
+    const [tasks, totalTasks] = await Promise.all([
+      prisma.task.findMany({
+        where,
+        orderBy,
+        skip,
+        take: limit,
+        select: taskSelection,
+      }),
+
+      prisma.task.count({
+        where,
+      }),
+    ]);
+
+    // 8. Calculate pagination information
+    const totalPages = Math.ceil(totalTasks / limit);
+
+    return res.status(200).json({
+      tasks,
+
+      pagination: {
+        page,
+        limit,
+        totalTasks,
+        totalPages,
+        hasNextPage: page < totalPages,
+        hasPreviousPage: page > 1,
       },
-
-      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
-
-      select: taskSelection,
     });
-
-    return res.status(200).json({ tasks });
   } catch (error) {
     console.error("Get project tasks error:", error);
 

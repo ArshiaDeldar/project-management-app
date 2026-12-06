@@ -50,3 +50,21 @@ export const updateTaskSchema = z
   .refine((data) => Object.keys(data).length > 0, {
     message: "At least one field must be provided",
   });
+
+export const taskQuerySchema = z.object({
+  status: z.enum(["TODO", "IN_PROGRESS", "DONE"]).optional(),
+
+  priority: z.enum(["LOW", "MEDIUM", "HIGH"]).optional(),
+
+  assignedToId: positiveId.optional(),
+
+  search: z.string().trim().min(1).max(100).optional(),
+
+  sortBy: z.enum(["createdAt", "dueDate"]).default("createdAt"),
+
+  sortOrder: z.enum(["asc", "desc"]).default("desc"),
+
+  page: z.coerce.number().int().min(1).default(1),
+
+  limit: z.coerce.number().int().min(1).max(50).default(10),
+});
