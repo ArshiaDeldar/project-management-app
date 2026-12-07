@@ -4,6 +4,7 @@ import {
   getProjects,
   updateProject,
   deleteProject,
+  getProjectById,
 } from "../controllers/project.controller.js";
 import { requireAuth } from "../middleware/requireAuth.js";
 import {
@@ -46,5 +47,7 @@ router.delete("/:projectId/tasks/:taskId", requireAuth, deleteTask);
 router.patch("/:projectId", requireAuth, updateProject);
 
 router.delete("/:projectId", requireAuth, deleteProject);
+
+router.get("/:projectId", requireAuth, getProjectById);
 
 export default router;

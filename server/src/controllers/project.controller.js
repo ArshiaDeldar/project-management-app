@@ -239,3 +239,83 @@ export const deleteProject = async (req, res) => {
     });
   }
 };
+
+// Get a single project
+export const getProjectById = async (req, res) => {
+  const paramsResult = projectParamsSchema.safeParse(req.params);
+
+  if (!paramsResult.success) {
+    return res.status(400).json({
+      message: "Invalid project ID",
+    });
+  }
+
+  const { projectId } = paramsResult.data;
+
+  try {
+    const project = await prisma.project.findFirst({
+      where: {
+        id: projectId,
+        members: {
+          some: {
+            userId: req.session.userId,
+          },
+        },
+      },
+
+      select: {
+        id: true,
+        name: true,
+        description: true,
+        createdById: true,
+        createdAt: true,
+        updatedAt: true,
+
+        createdBy: {
+          select: {
+            id: true,
+            name: true,
+          },
+        },
+
+        members: {
+          where: {
+            userId: req.session.userId,
+          },
+          select: {
+            role: true,
+            joinedAt: true,
+          },
+        },
+
+        _count: {
+          select: {
+            tasks: true,
+            members: true,
+          },
+        },
+      },
+    });
+
+    if (!project) {
+      return res.status(404).json({
+        message: "Project not found or you are not a member",
+      });
+    }
+
+    const { members, ...projectData } = project;
+
+    return res.status(200).json({
+      project: {
+        ...projectData,
+        membership: members[0],
+      },
+    });
+  } catch (error) {
+    console.error("Get project error:", error);
+
+    return res.status(500).json({
+      message: "Something went wrong while retrieving the project",
+    });
+  }
+};
