@@ -9,6 +9,7 @@ import RegisterPage from "./pages/RegisterPage.jsx";
 import DashboardPage from "./pages/DashboardPage.jsx";
 import ProjectsPage from "./pages/ProjectsPage.jsx";
 import ProjectDetailsPage from "./pages/ProjectDetailsPage.jsx";
+import TaskBoardPage from "./pages/TaskBoardPage.jsx";
 
 import "./App.css";
 
@@ -43,6 +44,7 @@ function App() {
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/projects" element={<ProjectsPage />} />
         <Route path="/projects/:projectId" element={<ProjectDetailsPage />} />
+        <Route path="/projects/:projectId/tasks" element={<TaskBoardPage />} />
       </Route>
 
       <Route path="/" element={<Navigate to="/dashboard" replace />} />

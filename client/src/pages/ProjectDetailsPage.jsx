@@ -147,8 +147,17 @@ const ProjectDetailsPage = () => {
           <p>{project.description || "No description provided."}</p>
         </div>
 
-        {canManage && (
-          <div className="project-actions">
+        <div className="project-actions">
+          {/* Visible to every project member */}
+          <button
+            className="primary-button"
+            onClick={() => navigate(`/projects/${projectId}/tasks`)}
+          >
+            Open Task Board
+          </button>
+
+          {/* Only owners and admins can edit */}
+          {canManage && (
             <button
               className="secondary-button"
               onClick={() => {
@@ -156,24 +165,26 @@ const ProjectDetailsPage = () => {
                   name: project.name,
                   description: project.description ?? "",
                 });
+
                 setFormError("");
                 setEditing((current) => !current);
               }}
             >
               {editing ? "Cancel editing" : "Edit Project"}
             </button>
+          )}
 
-            {canDelete && (
-              <button
-                className="danger-button"
-                onClick={handleDelete}
-                disabled={deleting}
-              >
-                {deleting ? "Deleting..." : "Delete Project"}
-              </button>
-            )}
-          </div>
-        )}
+          {/* Only owners can delete */}
+          {canDelete && (
+            <button
+              className="danger-button"
+              onClick={handleDelete}
+              disabled={deleting}
+            >
+              {deleting ? "Deleting..." : "Delete Project"}
+            </button>
+          )}
+        </div>
       </section>
 
       {/* Edit form */}
