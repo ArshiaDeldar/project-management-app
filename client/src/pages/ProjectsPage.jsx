@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { apiRequest } from "../api/api.js";
+import { Link } from "react-router";
 import "./ProjectsPage.css";
 
 const formatDate = (date) => {
@@ -192,21 +193,27 @@ const ProjectsPage = () => {
         ) : (
           <div className="projects-grid">
             {projects.map((project) => (
-              <article className="project-card" key={project.id}>
-                <div className="project-icon">📁</div>
+              <Link
+                to={`/projects/${project.id}`}
+                className="project-card-link"
+                key={project.id}
+              >
+                <article className="project-card">
+                  <div className="project-icon">📁</div>
 
-                <h3>{project.name}</h3>
+                  <h3>{project.name}</h3>
 
-                <p>{project.description || "No description provided."}</p>
+                  <p>{project.description || "No description provided."}</p>
 
-                <div className="project-meta">
-                  <span>{project.membership?.role ?? "MEMBER"}</span>
+                  <div className="project-meta">
+                    <span>{project.membership?.role ?? "MEMBER"}</span>
 
-                  <span>Created {formatDate(project.createdAt)}</span>
-                </div>
+                    <span>Created {formatDate(project.createdAt)}</span>
+                  </div>
 
-                <small>Project #{project.id}</small>
-              </article>
+                  <small>Project #{project.id}</small>
+                </article>
+              </Link>
             ))}
           </div>
         )}
