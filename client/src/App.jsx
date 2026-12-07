@@ -7,6 +7,7 @@ import DashboardLayout from "./components/DashboardLayout.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
 import DashboardPage from "./pages/DashboardPage.jsx";
+import ProjectsPage from "./pages/ProjectsPage.jsx";
 
 import "./App.css";
 
@@ -39,6 +40,7 @@ function App() {
         }
       >
         <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/projects" element={<ProjectsPage />} />
       </Route>
 
       <Route path="/" element={<Navigate to="/dashboard" replace />} />

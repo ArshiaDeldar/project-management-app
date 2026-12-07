@@ -35,11 +35,13 @@ const DashboardLayout = () => {
             Dashboard
           </NavLink>
 
-          <div className="nav-link disabled">
+          <NavLink
+            to="/projects"
+            className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}
+          >
             <span>▤</span>
             Projects
-            <small>Soon</small>
-          </div>
+          </NavLink>
 
           <div className="nav-link disabled">
             <span>✓</span>
