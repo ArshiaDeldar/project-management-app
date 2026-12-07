@@ -10,6 +10,7 @@ import DashboardPage from "./pages/DashboardPage.jsx";
 import ProjectsPage from "./pages/ProjectsPage.jsx";
 import ProjectDetailsPage from "./pages/ProjectDetailsPage.jsx";
 import TaskBoardPage from "./pages/TaskBoardPage.jsx";
+import TeamManagementPage from "./pages/TeamManagementPage.jsx";
 
 import "./App.css";
 
@@ -45,6 +46,10 @@ function App() {
         <Route path="/projects" element={<ProjectsPage />} />
         <Route path="/projects/:projectId" element={<ProjectDetailsPage />} />
         <Route path="/projects/:projectId/tasks" element={<TaskBoardPage />} />
+        <Route
+          path="/projects/:projectId/members"
+          element={<TeamManagementPage />}
+        />
       </Route>
 
       <Route path="/" element={<Navigate to="/dashboard" replace />} />

@@ -1,0 +1,200 @@
+.team-page {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.team-header {
+  margin-bottom: 32px;
+}
+
+.team-header h1 {
+  font-size: 30px;
+  margin: 10px 0;
+}
+
+.team-header p {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.add-member-form {
+  padding: 24px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  margin-bottom: 35px;
+}
+
+.add-member-form h2 {
+  font-size: 17px;
+  margin: 0 0 7px;
+}
+
+.add-member-form p {
+  font-size: 12px;
+  color: #94a3b8;
+  margin: 0 0 20px;
+}
+
+.add-member-input {
+  display: flex;
+  gap: 12px;
+}
+
+.add-member-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.add-member-input input:focus {
+  outline: none;
+  border-color: #6366f1;
+}
+
+.team-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 17px;
+}
+
+.team-section-header h2 {
+  font-size: 19px;
+}
+
+.team-section-header span {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.team-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.team-member {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+.member-avatar {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #e0e7ff;
+  color: #4338ca;
+  border-radius: 50%;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.member-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.member-info strong {
+  font-size: 13px;
+}
+
+.member-info span {
+  color: #64748b;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.member-info small {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.member-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.member-actions select {
+  padding: 8px 12px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 7px;
+  color: #475569;
+  font-size: 11px;
+}
+
+.member-actions select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.role-badge {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.role-badge.owner {
+  background: #eef2ff;
+  color: #4f46e5;
+}
+
+.role-badge.admin {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.role-badge.member {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.remove-member-button {
+  padding: 8px 12px;
+  border: 1px solid #fecaca;
+  border-radius: 7px;
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 11px;
+}
+
+.remove-member-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 650px) {
+  .team-header h1 {
+    font-size: 24px;
+  }
+
+  .add-member-input {
+    flex-direction: column;
+  }
+
+  .team-member {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .member-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

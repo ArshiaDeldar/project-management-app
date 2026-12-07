@@ -155,7 +155,12 @@ const ProjectDetailsPage = () => {
           >
             Open Task Board
           </button>
-
+          <button
+            className="secondary-button"
+            onClick={() => navigate(`/projects/${projectId}/members`)}
+          >
+            Manage Team
+          </button>
           {/* Only owners and admins can edit */}
           {canManage && (
             <button
