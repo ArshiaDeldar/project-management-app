@@ -2,6 +2,8 @@ import { Router } from "express";
 import {
   createProject,
   getProjects,
+  updateProject,
+  deleteProject,
 } from "../controllers/project.controller.js";
 import { requireAuth } from "../middleware/requireAuth.js";
 import {
@@ -40,5 +42,9 @@ router.get("/:projectId/tasks", requireAuth, getProjectTasks);
 router.patch("/:projectId/tasks/:taskId", requireAuth, updateTask);
 
 router.delete("/:projectId/tasks/:taskId", requireAuth, deleteTask);
+
+router.patch("/:projectId", requireAuth, updateProject);
+
+router.delete("/:projectId", requireAuth, deleteProject);
 
 export default router;

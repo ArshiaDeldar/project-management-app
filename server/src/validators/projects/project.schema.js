@@ -13,3 +13,17 @@ export const createProjectSchema = z.object({
     .max(500, "Description cannot exceed 500 characters")
     .optional(),
 });
+
+export const projectParamsSchema = z.object({
+  projectId: z.coerce.number().int().positive(),
+});
+
+export const updateProjectSchema = z
+  .object({
+    name: z.string().trim().min(2).max(100).optional(),
+
+    description: z.string().trim().max(500).nullable().optional(),
+  })
+  .refine((data) => Object.keys(data).length > 0, {
+    message: "At least one field must be provided",
+  });

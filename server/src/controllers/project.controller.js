@@ -1,5 +1,9 @@
 import { prisma } from "../lib/prisma.js";
-import { createProjectSchema } from "../validators/projects/project.schema.js";
+import {
+  createProjectSchema,
+  projectParamsSchema,
+  updateProjectSchema,
+} from "../validators/projects/project.schema.js";
 
 // Create a project
 export const createProject = async (req, res) => {
@@ -114,6 +118,124 @@ export const getProjects = async (req, res) => {
     console.error("Get projects error: ", error);
     return res.status(500).json({
       message: "Something went wrong while retrieving projects",
+    });
+  }
+};
+
+// Update a project
+export const updateProject = async (req, res) => {
+  const paramsResult = projectParamsSchema.safeParse(req.params);
+  const bodyResult = updateProjectSchema.safeParse(req.body);
+
+  if (!paramsResult.success || !bodyResult.success) {
+    return res.status(400).json({
+      message: "Invalid project data",
+    });
+  }
+
+  const { projectId } = paramsResult.data;
+  try {
+    const membership = await prisma.projectMember.findUnique({
+      where: {
+        projectId_userId: {
+          projectId,
+          userId: req.session.userId,
+        },
+      },
+      select: {
+        role: true,
+      },
+    });
+
+    if (!membership) {
+      return res.status(404).json({
+        message: "Project not found or you are not a member",
+      });
+    }
+
+    if (!["OWNER", "ADMIN"].includes(membership.role)) {
+      return res.status(403).json({
+        message: "You don't have permission to update this project",
+      });
+    }
+
+    const project = await prisma.project.update({
+      where: {
+        id: projectId,
+      },
+      data: bodyResult.data,
+      select: {
+        id: true,
+        name: true,
+        description: true,
+        createdById: true,
+        createdAt: true,
+        updatedAt: true,
+      },
+    });
+
+    return res.status(200).json({
+      message: "Project updated successfully",
+      project,
+    });
+  } catch (error) {
+    console.error("Update project error:", error);
+
+    return res.status(500).json({
+      message: "Something went wrong while updating the project",
+    });
+  }
+};
+
+// Delete a project
+export const deleteProject = async (req, res) => {
+  const paramsResult = projectParamsSchema.safeParse(req.params);
+
+  if (!paramsResult.success) {
+    return res.status(400).json({
+      message: "Invalid project ID",
+    });
+  }
+
+  const { projectId } = paramsResult.data;
+  try {
+    const membership = await prisma.projectMember.findUnique({
+      where: {
+        projectId_userId: {
+          projectId,
+          userId: req.session.userId,
+        },
+      },
+      select: {
+        role: true,
+      },
+    });
+
+    if (!membership) {
+      return res.status(404).json({
+        message: "Project not found or you are not a member",
+      });
+    }
+
+    if (membership.role !== "OWNER") {
+      return res.status(403).json({
+        message: "Only the project owner can delete this project",
+      });
+    }
+
+    await prisma.project.delete({
+      where: {
+        id: projectId,
+      },
+    });
+
+    return res.status(200).json({
+      message: "Project deleted successfully",
+    });
+  } catch (error) {
+    console.error("Delete project error: ", error);
+    return res.status(500).json({
+      message: "Something went wrong while deleting the project",
     });
   }
 };
